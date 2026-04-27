@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cosmos & Elas — Fórum de Ciência e Arte</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1208;
+    --paper: #faf7f2;
+    --cream: #f3ede3;
+    --gold: #c9922a;
+    --gold-light: #f0d9a8;
+    --gold-dark: #7a560f;
+    --rust: #a63d2f;
+    --rust-light: #f5d4ce;
+    --teal: #1a6b6b;
+    --teal-light: #c8e8e8;
+    --muted: #7a7060;
+    --border: #ddd4c0;
+    --radius: 4px;
+    --radius-lg: 10px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 0 2rem;
+    border-bottom: 3px solid var(--gold);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 62px;
+    gap: 1.5rem;
+  }
+  .logo {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+  .logo-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 0.5px;
+  }
+  .logo-sub {
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #a89a80;
+    margin-top: 2px;
+  }
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  nav a {
+    color: #c8bba5;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: var(--radius);
+    transition: all 0.15s;
+  }
+  nav a:hover, nav a.active {
+    color: var(--paper);
+    background: rgba(201,146,42,0.18);
+  }
+  nav a.active { color: var(--gold); }
+  .header-search {
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius);
+    padding: 0 10px;
+    gap: 6px;
+    height: 34px;
+  }
+  .header-search input {
+    background: none;
+    border: none;
+    outline: none;
+    color: var(--paper);
+    font-size: 13px;
+    font-family: 'DM Sans', sans-serif;
+    width: 140px;
+  }
+  .header-search input::placeholder { color: #7a6e5c; }
+  .search-icon { color: #7a6e5c; font-size: 14px; }
+  .btn-novo {
+    background: var(--gold);
+    color: var(--ink);
+    border: none;
+    padding: 7px 16px;
+    border-radius: var(--radius);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.15s;
+    white-space: nowrap;
+  }
+  .btn-novo:hover { background: #daa535; }
+
+  /* ─── HERO BANNER ─── */
+  .hero {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    border-bottom: 1px solid #2a2214;
+  }
+  .hero-eyebrow {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.2;
+    max-width: 680px;
+    margin: 0 auto 1rem;
+  }
+  .hero h1 em { color: var(--gold); font-style: italic; }
+  .hero p {
+    font-size: 15px;
+    color: #a89a80;
+    max-width: 520px;
+    margin: 0 auto 1.75rem;
+    line-height: 1.7;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 2.5rem;
+  }
+  .stat { text-align: center; }
+  .stat-n {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--gold);
+    display: block;
+  }
+  .stat-l { font-size: 11px; color: #7a6e5c; letter-spacing: 1.5px; text-transform: uppercase; }
+
+  /* ─── LAYOUT ─── */
+  .layout {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 2rem;
+    align-items: start;
+  }
+  .main-col {}
+  .side-col {}
+
+  /* ─── SECTION HEADING ─── */
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1.5px solid var(--border);
+  }
+  .section-head h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .section-icon { font-size: 16px; }
+  .section-link {
+    font-size: 12px;
+    color: var(--gold-dark);
+    text-decoration: none;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+  .section-link:hover { color: var(--gold); }
+
+  /* ─── CATEGORY PILLS ─── */
+  .cat-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 1.5rem;
+  }
+  .pill {
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.15s;
+    text-decoration: none;
+  }
+  .pill-film {
+    background: #f5d4ce;
+    color: var(--rust);
+    border-color: #e8b8ae;
+  }
+  .pill-film:hover, .pill-film.active {
+    background: var(--rust);
+    color: #fff;
+  }
+  .pill-book {
+    background: var(--teal-light);
+    color: var(--teal);
+    border-color: #a0d4d4;
+  }
+  .pill-book:hover, .pill-book.active {
+    background: var(--teal);
+    color: #fff;
+  }
+  .pill-all {
+    background: var(--gold-light);
+    color: var(--gold-dark);
+    border-color: #e0c48a;
+  }
+  .pill-all:hover, .pill-all.active {
+    background: var(--gold);
+    color: var(--ink);
+  }
+
+  /* ─── THREAD CARDS ─── */
+  .thread-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.1rem 1.25rem;
+    margin-bottom: 0.75rem;
+    display: grid;
+    grid-template-columns: 48px 1fr auto;
+    gap: 0 1rem;
+    align-items: start;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+  }
+  .thread-card:hover {
+    border-color: var(--gold);
+    box-shadow: 0 2px 12px rgba(201,146,42,0.1);
+  }
+  .thread-card.pinned {
+    border-left: 3px solid var(--gold);
+    background: #fffdf7;
+  }
+
+  /* Avatar */
+  .avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .av-gold { background: var(--gold-light); color: var(--gold-dark); }
+  .av-teal { background: var(--teal-light); color: var(--teal); }
+  .av-rust { background: var(--rust-light); color: var(--rust); }
+  .av-ink { background: #e0ddd8; color: #3a3028; }
+
+  /* Thread body */
+  .thread-body {}
+  .thread-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+  .thread-tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 3px;
+  }
+  .tag-film { background: var(--rust-light); color: var(--rust); }
+  .tag-book { background: var(--teal-light); color: var(--teal); }
+  .tag-debate { background: var(--gold-light); color: var(--gold-dark); }
+  .tag-pinned {
+    background: var(--gold);
+    color: var(--ink);
+    font-size: 9px;
+    padding: 2px 7px;
+  }
+  .thread-work {
+    font-size: 10px;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .thread-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-bottom: 4px;
+    color: var(--ink);
+  }
+  .thread-snippet {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.55;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .thread-footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .thread-author {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .thread-time {
+    font-size: 11px;
+    color: #b0a090;
+  }
+
+  /* Stat column */
+  .thread-stats {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-width: 52px;
+  }
+  .tstat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+  }
+  .tstat-n {
+    font-family: 'DM Mono', monospace;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--ink);
+  }
+  .tstat-l {
+    font-size: 9px;
+    letter-spacing: 0.5px;
+    color: #b0a090;
+    text-transform: uppercase;
+  }
+  .divider-h { width: 1px; height: 24px; background: var(--border); }
+
+  /* ─── OBRAS SIDEBAR ─── */
+  .sidebar-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.1rem 1.25rem;
+    margin-bottom: 1.25rem;
+  }
+  .sidebar-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink);
+    letter-spacing: 0.3px;
+  }
+  .obra-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 0.5px solid var(--border);
+    cursor: pointer;
+    transition: opacity 0.1s;
+    text-decoration: none;
+    color: inherit;
+  }
+  .obra-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .obra-item:hover { opacity: 0.72; }
+  .obra-poster {
+    width: 32px;
+    height: 44px;
+    border-radius: 3px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .poster-film { background: var(--rust); }
+  .poster-book { background: var(--teal); }
+  .obra-info { flex: 1; min-width: 0; }
+  .obra-nome {
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.35;
+    color: var(--ink);
+    display: block;
+  }
+  .obra-tipo {
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 1px;
+    display: block;
+  }
+  .obra-threads {
+    font-size: 10px;
+    color: var(--gold-dark);
+    font-weight: 600;
+  }
+
+  /* top users */
+  .user-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 0.5px solid var(--border);
+  }
+  .user-row:last-child { border-bottom: none; }
+  .user-name { font-size: 13px; font-weight: 500; flex: 1; }
+  .user-posts { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); }
+
+  /* tags cloud */
+  .tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .cloud-tag {
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 3px;
+    background: var(--cream);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: all 0.12s;
+  }
+  .cloud-tag:hover { background: var(--gold-light); color: var(--gold-dark); border-color: #e0c48a; }
+
+  /* ─── ANNOUNCEMENT BANNER ─── */
+  .announce {
+    background: linear-gradient(135deg, var(--gold-light) 0%, #fef8ec 100%);
+    border: 1px solid #e8c87a;
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.25rem;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .announce-icon { font-size: 20px; flex-shrink: 0; margin-top: 1px; }
+  .announce-text {}
+  .announce-text strong {
+    font-size: 13px;
+    font-weight: 600;
+    display: block;
+    color: var(--gold-dark);
+    margin-bottom: 3px;
+  }
+  .announce-text p { font-size: 12px; color: #7a6030; line-height: 1.5; }
+
+  /* ─── MODAL ─── */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(26,18,8,0.6);
+    z-index: 200;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--paper);
+    border-radius: var(--radius-lg);
+    padding: 2rem;
+    width: 100%;
+    max-width: 540px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    position: relative;
+    animation: slideUp 0.2s ease;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .modal-close {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    background: none; border: none;
+    font-size: 20px; cursor: pointer;
+    color: var(--muted);
+    line-height: 1;
+  }
+  .modal h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    margin-bottom: 1.25rem;
+  }
+  label {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  input[type=text], textarea, select {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 9px 12px;
+    font-size: 14px;
+    font-family: 'DM Sans', sans-serif;
+    background: #fff;
+    color: var(--ink);
+    margin-bottom: 1rem;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  input[type=text]:focus, textarea:focus, select:focus { border-color: var(--gold); }
+  textarea { resize: vertical; min-height: 90px; }
+  .modal-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 0.5rem; }
+  .btn-cancel {
+    background: none; border: 1px solid var(--border);
+    padding: 8px 18px; border-radius: var(--radius);
+    font-size: 13px; cursor: pointer; font-family: 'DM Sans', sans-serif;
+    color: var(--muted); transition: all 0.15s;
+  }
+  .btn-cancel:hover { border-color: var(--muted); color: var(--ink); }
+  .btn-submit {
+    background: var(--gold); border: none;
+    padding: 8px 22px; border-radius: var(--radius);
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; color: var(--ink);
+    transition: background 0.15s;
+  }
+  .btn-submit:hover { background: #daa535; }
+
+  /* ─── POST VIEW ─── */
+  .post-view { display: none; }
+  .post-view.open { display: block; }
+  .post-view-header {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  .back-btn {
+    font-size: 12px;
+    color: var(--gold-dark);
+    cursor: pointer;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 1rem;
+    background: none; border: none;
+    font-family: 'DM Sans', sans-serif;
+    padding: 0;
+  }
+  .back-btn:hover { color: var(--gold); }
+  .post-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    line-height: 1.25;
+    margin-bottom: 0.75rem;
+  }
+  .post-content {
+    font-size: 15px;
+    line-height: 1.75;
+    color: #3a3028;
+    margin: 1rem 0;
+  }
+  .post-content p { margin-bottom: 0.85rem; }
+  .comments-section {}
+  .comment-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.75rem;
+  }
+  .comment-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+  .comment-body { font-size: 14px; line-height: 1.65; color: #3a3028; }
+  .comment-actions {
+    margin-top: 8px;
+    display: flex;
+    gap: 12px;
+  }
+  .comment-action {
+    font-size: 11px; color: var(--muted);
+    background: none; border: none;
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    display: flex; align-items: center; gap: 3px;
+    transition: color 0.12s;
+  }
+  .comment-action:hover { color: var(--gold-dark); }
+  .add-comment {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.25rem;
+    margin-top: 1rem;
+  }
+  .add-comment h4 {
+    font-size: 14px; font-weight: 600; margin-bottom: 0.75rem;
+  }
+  .main-view { display: block; }
+  .main-view.hidden { display: none; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--ink);
+    color: #7a6e5c;
+    text-align: center;
+    padding: 2rem;
+    font-size: 12px;
+    margin-top: 4rem;
+    letter-spacing: 0.5px;
+  }
+  footer span { color: var(--gold); }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 768px) {
+    .layout { grid-template-columns: 1fr; }
+    .side-col { order: -1; }
+    nav { display: none; }
+    .header-search { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ HEADER ══ -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-title">Cosmos & Elas</span>
+      <span class="logo-sub">Ciência · Arte · Mulheres que Transformaram o Mundo</span>
+    </div>
+    <nav>
+      <a href="#" class="active">Início</a>
+      <a href="#">Filmes</a>
+      <a href="#">Livros</a>
+      <a href="#">Debates</a>
+      <a href="#">Sobre</a>
+    </nav>
+    <div class="header-search">
+      <span class="search-icon">⌕</span>
+      <input type="text" placeholder="Buscar discussões…" id="searchInput" oninput="filterThreads(this.value)">
+    </div>
+    <button class="btn-novo" onclick="openModal()">+ Nova Discussão</button>
+  </div>
+</header>
+
+<!-- ══ HERO ══ -->
+<div class="hero">
+  <p class="hero-eyebrow">Fórum de Discussão</p>
+  <h1>Um espaço para explorar <em>ciência, cinema e literatura</em> com perspectiva feminina</h1>
+  <p>Debate filmes, documentários e livros que celebram mulheres que desafiaram o impossível e reescreveram a história da ciência.</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-n">147</span><span class="stat-l">Membros</span></div>
+    <div class="stat"><span class="stat-n">9</span><span class="stat-l">Obras</span></div>
+    <div class="stat"><span class="stat-n">63</span><span class="stat-l">Tópicos</span></div>
+    <div class="stat"><span class="stat-n">412</span><span class="stat-l">Respostas</span></div>
+  </div>
+</div>
+
+<!-- ══ LAYOUT ══ -->
+<div class="layout">
+
+  <!-- COLUNA PRINCIPAL -->
+  <main>
+
+    <!-- MAIN VIEW -->
+    <div class="main-view" id="mainView">
+
+      <!-- Anúncio -->
+      <div class="announce">
+        <div class="announce-icon">🌟</div>
+        <div class="announce-text">
+          <strong>Evento da Semana — Sessão + Debate: "Estrelas Além do Tempo"</strong>
+          <p>Sábado, 3 de maio · 19h (online via Discord). Reserve sua vaga no tópico fixado abaixo e veja o filme antes!</p>
+        </div>
+      </div>
+
+      <!-- Filtros -->
+      <div class="cat-pills" id="filterPills">
+        <a class="pill pill-all active" onclick="setPill(this,'all')">Todos</a>
+        <a class="pill pill-film" onclick="setPill(this,'film')">🎬 Filmes & Documentários</a>
+        <a class="pill pill-book" onclick="setPill(this,'book')">📚 Livros</a>
+        <a class="pill pill-all" onclick="setPill(this,'debate')">💬 Debates Gerais</a>
+      </div>
+
+      <!-- Threads -->
+      <div class="section-head">
+        <h2><span class="section-icon">🔥</span> Discussões em Destaque</h2>
+        <a href="#" class="section-link">Ver todas →</a>
+      </div>
+
+      <div id="threadList">
+
+        <div class="thread-card pinned" onclick="openPost(0)" data-type="film" data-search="estrelas além do tempo hidden figures sessão debate">
+          <div class="avatar av-gold">LS</div>
+          <div class="thread-body">
+            <div class="thread-meta">
+              <span class="thread-tag tag-pinned">📌 Fixado</span>
+              <span class="thread-tag tag-film">Filme</span>
+              <span class="thread-work">Estrelas Além do Tempo</span>
+            </div>
+            <div class="thread-title">Sessão Coletiva + Debate: "Estrelas Além do Tempo" — 3 de maio</div>
+            <div class="thread-snippet">Vamos assistir juntas e discutir como o filme representa Katherine Johnson, Dorothy Vaughan e Mary Jackson — mulheres negras que calcularam as trajetórias da NASA enquanto enfrentavam segre
